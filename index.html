@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SkyTrack HX-7 — exploded view (scroll-cinema · product)</title>
+<link rel="icon" href="assets/brand/skytrack-mark.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== design:os persona · LIQUID GLASS ★ — adapted for a LIGHT film =======================
+     AURA ran this persona over a black film; this film is a bright grey studio, so the glass is
+     re-tuned (deeper tint, stronger scrim) instead of re-used as-is. The starfield is dropped —
+     screen-blend stars are invisible over a light plate.
+     3 signature moves:
+       (1) 2-tier blur — copy card 10px over top bar 8px (the only live backdrop-filters on the page)
+       (2) hairline-ring HOTSPOTS that echo the film's own dashed leader lines (achromatic ring +
+           ink dot + dashed tether), fading exactly where the camera starts to drift
+       (3) engineering-drawing chrome — monospace part codes, hairline ticks, SkyTrack violet
+           (#7357FF, sampled from the logo mark) as the ONLY accent, reserved for interactive state.
+           Button labels are white: violet is mid-dark, so white clears AA (4.63:1) where the
+           near-black ink of the ember build would not (4.1:1).
+     ========================================================================================= */
+  :root{--sw-bg:#0b0a12;--sw-ink:#F7F7F5;--sw-ink-soft:#A6A6A2;--sw-accent:#7357FF;
+    --glass-lo:rgba(22,19,38,.58);--glass-hi:rgba(12,10,22,.76);--edge:rgba(255,255,255,.24);
+    --sw-font-display:"Be Vietnam Pro",system-ui,sans-serif;--sw-font-body:"Be Vietnam Pro",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;}
+  html,body{background:#0b0a12;}
+  #world{--sw-bg:#0b0a12;--sw-ink:#F7F7F5;--sw-ink-soft:#A6A6A2;--sw-accent:#7357FF;
+    --sw-font-display:"Be Vietnam Pro",system-ui,sans-serif;--sw-font-body:"Be Vietnam Pro",system-ui,sans-serif;}
+  /* the film is bright — keep a left scrim so white copy stays legible (AURA disabled this) */
+  #world .sw-copylayer::before{width:min(56vw,760px);
+    background:linear-gradient(90deg,rgba(10,8,20,.82) 0%,rgba(10,8,20,.58) 36%,rgba(10,8,20,.18) 68%,transparent 100%);}
+  /* MOVE 1 (tier A) + MOVE 2 — copy card: translucent glass, 10px blur, 1px specular top-edge */
+  #world .sw-copy{width:min(38vw,430px);background:linear-gradient(158deg,var(--glass-lo),var(--glass-hi));
+    border:1px solid rgba(255,255,255,.10);border-top-color:var(--edge);border-radius:20px;padding:26px 30px;
+    -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+    box-shadow:0 30px 70px -28px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.26);}
+  #world .sw-copy__num{display:block;font-family:var(--mono);color:var(--sw-ink-soft);opacity:.8;letter-spacing:.14em;font-size:.72rem;}
+  #world .sw-copy__eyebrow{display:inline-block;margin-top:10px;font-family:var(--mono);font-weight:500;
+    font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sw-accent);}
+  #world .sw-copy__title{font-family:var(--sw-font-display);font-weight:600;color:var(--sw-ink);
+    font-size:clamp(2rem,3.7vw,2.85rem);line-height:1.08;letter-spacing:-.02em;margin:12px 0 0;white-space:pre-line;
+    text-shadow:0 2px 20px rgba(0,0,0,.55);}
+  #world .sw-copy__body{font-family:var(--sw-font-body);margin-top:14px;font-weight:300;
+    color:color-mix(in srgb,var(--sw-ink) 76%,var(--sw-ink-soft));font-size:1.01rem;line-height:1.62;max-width:36ch;}
+  #world .sw-copy__tags li{font-family:var(--mono);font-weight:400;font-size:.74rem;letter-spacing:.04em;color:var(--sw-ink);
+    border:1px solid rgba(255,255,255,.14);border-top-color:var(--edge);background:rgba(24,24,27,.82);
+    padding:7px 13px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);}
+  /* brand lockup — the SkyTrack logo replaces the engine's default square-mark + text wordmark */
+  #world .sw-brand__name{display:none;} #world .sw-brand__mark{display:none;}
+  #world .sw-brand__logo{height:26px;width:auto;display:block;filter:drop-shadow(0 2px 12px rgba(0,0,0,.6));}
+  @media (max-width:520px){ #world .sw-brand__logo{height:22px;} }
+  /* MOVE 1 (tier B) — top bar, the only other live blur */
+  #world .sw-topbar{background:linear-gradient(180deg,rgba(10,8,20,.54),rgba(10,8,20,.06) 78%,transparent);
+    -webkit-backdrop-filter:blur(8px) saturate(1.06);backdrop-filter:blur(8px) saturate(1.06);
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);}
+  #world .sw-topcta{font-family:var(--sw-font-display);font-weight:600;background:var(--sw-accent);color:#fff;border-radius:10px;
+    padding:11px 22px;text-decoration:none;box-shadow:0 8px 26px -8px rgba(115,87,255,.75),inset 0 1px 0 rgba(255,255,255,.38);}
+  #world .sw-copy__cta a{font-family:var(--sw-font-display);font-weight:600;padding:12px 24px;border-radius:10px;text-decoration:none;}
+  #world .sw-copy__cta a:first-child{background:var(--sw-accent);color:#fff;box-shadow:0 10px 30px -8px rgba(115,87,255,.75),inset 0 1px 0 rgba(255,255,255,.38);}
+  #world .sw-copy__cta a:last-child{background:rgba(255,255,255,.07);color:var(--sw-ink);border:1px solid rgba(255,255,255,.18);
+    border-top-color:var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);}
+  /* route rail — opaque pills (perf budget: no blur outside the two tiers above) */
+  #world .sw-route__label{opacity:1 !important;transform:translateY(-50%) !important;backdrop-filter:none;
+    font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.06em;
+    background:rgba(16,14,26,.9);color:var(--sw-ink);border:1px solid rgba(255,255,255,.14);border-top-color:var(--edge);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px -12px rgba(0,0,0,.7);}
+  @media (max-width:760px){ #world .sw-route__label{display:none;} }
+  .dos-badge{position:fixed;left:22px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.04em;color:#fff;background:rgba(16,14,26,.9);padding:8px 14px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.14);border-top-color:var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 24px -12px rgba(0,0,0,.7);}
+  .dos-badge b{font-weight:500;} .dos-badge__dot{width:7px;height:7px;border-radius:50%;background:var(--sw-accent);box-shadow:0 0 10px rgba(167,139,255,.95);}
+
+  /* ===== MOVE 2 — HOTSPOT LAYER (the page's own signature, not inherited from AURA) ========== */
+  #hotspots{position:fixed;inset:0;z-index:18;pointer-events:none;opacity:0;transition:opacity .28s ease;}
+  #hotspots.is-on{pointer-events:auto;}
+  .hs{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;
+    width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;}
+  /* hairline ring + ink dot — same drawing language as the film's leader lines */
+  .hs i{width:15px;height:15px;border-radius:50%;border:1px solid rgba(20,20,22,.62);background:rgba(255,255,255,.5);
+    box-shadow:0 0 0 4px rgba(255,255,255,.24);transition:border-color .2s,box-shadow .2s,transform .2s;position:relative;}
+  .hs i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#16161a;}
+  .hs:hover i,.hs:focus-visible i{border-color:var(--sw-accent);transform:scale(1.18);
+    box-shadow:0 0 0 5px rgba(115,87,255,.26);}
+  .hs:hover i::after,.hs:focus-visible i::after{background:var(--sw-accent);}
+  .hs:focus-visible{outline:none;}
+  /* hover card — OPAQUE by budget (live blur is reserved for the copy card + top bar) */
+  .hs-card{position:absolute;width:270px;background:#141222;border:1px solid rgba(255,255,255,.13);border-top-color:var(--edge);
+    border-radius:14px;overflow:hidden;box-shadow:0 26px 60px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.2);
+    opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;}
+  .hs-card.is-on{opacity:1;transform:translateY(0);}
+  .hs-card img{display:block;width:100%;height:150px;object-fit:cover;background:#1c1930;}
+  .hs-card b{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sw-accent);padding:13px 15px 0;font-weight:500;}
+  .hs-card p{margin:6px 15px 15px;font-family:var(--sw-font-body);font-weight:300;font-size:.86rem;line-height:1.5;color:#DCDCD8;}
+  @media (hover:none) and (pointer:coarse){ .hs{width:52px;height:52px;} }
+  @media (max-width:860px){ #hotspots{display:none;} }   /* dots crowd a phone crop — copy carries it */
+  @media (prefers-reduced-motion:reduce){ .hs i,.hs-card{transition:none;} }
+</style></head>
+<body>
+<div id="top"></div><div id="world"></div>
+<div id="hotspots" aria-hidden="true"></div>
+<a class="dos-badge" href="https://github.com/jangtrinh/design-os" target="_blank" rel="noopener">
+  <span class="dos-badge__dot"></span>Generated by <b>DESIGN:OS</b></a>
+<script src="scrub-engine.js"></script>
+<script>
+  // 24s film → 116 frames (every 5th), two tiers, mapped by `range:[lo,hi]` over the ONE shared
+  // sequence. Four owner-specified shots — overhead, the aircraft, exploded, back to the aircraft —
+  // joined by three Veo transitions; the source stills are one consistent set regenerated from the
+  // hero render, so the drone reads as the SAME object in every frame.
+  var SEQ='assets/seq/drone/', LQ='assets/seq/drone-lq/', N=116, A='#7357FF';
+  var BEATS=[
+    { id:'overhead', range:[0,14], scroll:1.8, linger:.14, label:'Overhead',
+      eyebrow:'SkyTrack HX-7', title:'Seen from\nstraight above.',
+      body:'A hexagonal delivery airframe: four ringed prop-guards in an X, a stabilised dual-lens gimbal, a modular cargo cell.' },
+    { id:'aircraft', range:[14,43], scroll:2.2, linger:.16, label:'The aircraft',
+      eyebrow:'Assembled', title:'One clean\nairframe.',
+      body:'The camera cranes down to meet it — machined arms, ringed guards, cargo cell on a tubular landing frame.',
+      tags:['4 × ring guard','3-axis gimbal','Modular cargo'] },
+    { id:'teardown', range:[43,62], scroll:2.4, linger:.16, label:'Teardown',
+      eyebrow:'Full teardown', title:'Every part,\none breath apart.',
+      body:'Locked off, the drone separates into an engineering diagram — each part sliding straight out along its own axis.' },
+    { id:'anatomy', range:[62,81], scroll:2.4, linger:.18, label:'Anatomy',
+      eyebrow:'Exploded', title:'Read it like\na drawing.',
+      body:'Hover any marker to inspect the module it points at.' },
+    { id:'ready', range:[81,115], scroll:2.4, linger:.16, label:'Ready',
+      eyebrow:'Reassembled', title:'Back together,\nin order.',
+      body:'Every part glides straight home along its axis until the canopy seals and the airframe is whole again.',
+      cta:{primary:{label:'Specs', href:'https://github.com/jangtrinh/design-os'},
+           secondary:{label:'How it was made', href:'https://github.com/jangtrinh/design-os'}} },
+  ];
+  mountScrollWorld(document.getElementById('world'), {
+    brand:{name:'SkyTrack', href:'#top'}, cta:{label:'Specs', href:'https://github.com/jangtrinh/design-os'},
+    nav:false, atmosphere:false,
+    sections:BEATS.map(function(b){ return {
+      id:b.id, renderer:'imageseq', frames:SEQ, framesLQ:LQ, frameCount:N, range:b.range,
+      label:b.label, accent:A, eyebrow:b.eyebrow, title:b.title, body:b.body, tags:b.tags,
+      scroll:b.scroll, linger:b.linger, cta:b.cta };}),
+    connectors:[null,null,null,null], crossfade:0.04,
+  });
+  setTimeout(function(){document.querySelectorAll('a.sw-topcta,.sw-copy__cta a').forEach(function(a){
+    if((a.href||'').includes('github.com')){a.target='_blank';a.rel='noopener';}});},400);
+
+  // brand lockup: swap the engine's text wordmark for the SkyTrack logo (the engine builds the
+  // top bar itself, so this runs once the bar exists)
+  setTimeout(function(){
+    var b=document.querySelector('#world .sw-brand'); if(!b||b.querySelector('.sw-brand__logo')) return;
+    var img=document.createElement('img'); img.className='sw-brand__logo';
+    img.src='assets/brand/skytrack-logo.png'; img.alt='SkyTrack'; img.decoding='async';
+    b.appendChild(img);
+  },420);
+
+  // ---- MOVE 2 — component hotspots that TRACK the camera ---------------------------------------
+  // The anatomy beat is a deterministic crop-and-zoom over the exploded plate (camera-move.py, beat
+  // 'hold-exploded'). Because the move is arithmetic, the page reproduces it exactly — so the dots
+  // follow their parts through the whole beat instead of being pinned to one frame and swimming.
+  // Coordinates are authored in PLATE space on source/plates/exploded-16x9.png; the hover images are
+  // cropped from that SAME plate, so a marker and its close-up are guaranteed to match.
+  (function(){
+    var PARTS=[
+      {u:.500,v:.090,img:'assets/parts/canopy.webp',code:'01 · Canopy shell',
+       text:'One-piece weather-sealed hexagonal canopy, lifted straight off the chassis.'},
+      {u:.500,v:.290,img:'assets/parts/corestack.webp',code:'02 · Core stack',
+       text:'Mount plate, battery box and two flight-controller boards on the central X-frame.'},
+      {u:.500,v:.520,img:'assets/parts/gimbal.webp',code:'03 · Camera gimbal',
+       text:'Dual-lens stabilised gimbal — vibration-damped, three axes, below the hub.'},
+      {u:.740,v:.300,img:'assets/parts/arm.webp',code:'04 · Arm module',
+       text:'Brushless motor, folding propeller and ringed guard — one of four identical arms.'},
+      {u:.500,v:.740,img:'assets/parts/payload.webp',code:'05 · Payload + gear',
+       text:'Modular cargo cell seated on the tubular landing frame.'},
+    ];
+    // must match camera-move.py BEATS['hold-exploded'] and the engine's linger for this section
+    var HOLD_A=[.500,.500,1.00], HOLD_B=[.508,.496,1.09], HOLD_LINGER=.18;
+    var IR=16/9, CROP_Y=.42;                       // frame aspect + the engine's object-position
+    var layer=document.getElementById('hotspots'), dots=[], card=null, activeIdx=-1;
+
+    PARTS.forEach(function(p,i){
+      var b=document.createElement('button'); b.className='hs'; b.type='button';
+      b.setAttribute('aria-label',p.code); b.innerHTML='<i></i>';
+      b.addEventListener('pointerenter',function(){show(i);});
+      b.addEventListener('pointerleave',hide);
+      b.addEventListener('focus',function(){show(i);});
+      b.addEventListener('blur',hide);
+      layer.appendChild(b); dots.push(b);
+    });
+    card=document.createElement('div'); card.className='hs-card';
+    card.innerHTML='<img alt="" decoding="async"><b></b><p></p>';
+    layer.appendChild(card);
+
+    function show(i){
+      var p=PARTS[i]; activeIdx=i;
+      card.querySelector('img').src=p.img;
+      card.querySelector('b').textContent=p.code;
+      card.querySelector('p').textContent=p.text;
+      placeCard(); card.classList.add('is-on');
+    }
+    function hide(){ activeIdx=-1; card.classList.remove('is-on'); }
+
+    var smooth=function(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
+    // the engine's per-section dwell remap — the frame on screen is lingerEase(progress), so the
+    // camera state must be sampled at the same place or the dots lead/lag the picture
+    var lingerEase=function(x,L){ var c=x-.5; return (1-L)*x + L*(4*c*c*c+.5); };
+
+    // plate point -> frame point, for the hold beat's crop at progress q
+    function plateToFrame(u,v,q){
+      var t=smooth(q);
+      var cx=HOLD_A[0]+(HOLD_B[0]-HOLD_A[0])*t,
+          cy=HOLD_A[1]+(HOLD_B[1]-HOLD_A[1])*t,
+          z =HOLD_A[2]+(HOLD_B[2]-HOLD_A[2])*t;
+      var w=1/z, x0=Math.min(Math.max(cx-w/2,0),1-w), y0=Math.min(Math.max(cy-w/2,0),1-w);
+      return [(u-x0)*z,(v-y0)*z];
+    }
+    // frame point -> viewport px (mirror of drawFrame()'s cover crop in the engine)
+    function mapUV(u,v){
+      var W=innerWidth,H=innerHeight,cr=W/H,sx,sy,sw,sh;
+      if(IR>cr){ sh=1; sw=cr/IR; sx=(1-sw)/2; sy=0; }
+      else { sw=1; sh=IR/cr; sx=0; sy=(1-sh)*CROP_Y; }
+      return {x:(u-sx)/sw*W, y:(v-sy)/sh*H};
+    }
+    function ptFor(i,q){ var f=plateToFrame(PARTS[i].u,PARTS[i].v,q); return mapUV(f[0],f[1]); }
+
+    function placeCard(){
+      if(activeIdx<0) return;
+      var pt=ptFor(activeIdx,lastQ), w=270, h=card.offsetHeight||240, pad=16;
+      var x=pt.x+30, y=pt.y-h/2;
+      if(x+w+pad>innerWidth) x=pt.x-30-w;            // flip to the other side near the right edge
+      x=Math.max(pad,Math.min(x,innerWidth-w-pad));
+      y=Math.max(pad,Math.min(y,innerHeight-h-pad));
+      card.style.left=x+'px'; card.style.top=y+'px';
+    }
+
+    // Visibility = the anatomy beat itself, with a short fade at each seam so the dots do not
+    // appear over the explode's moving parts or survive into the push-in.
+    var lo=0,hi=0,span=1,lastQ=0;
+    function computeBand(){
+      var off=0,i;
+      for(i=0;i<BEATS.length;i++){ if(BEATS[i].id==='anatomy') break; off+=BEATS[i].scroll; }
+      lo=off; span=BEATS[i].scroll; hi=lo+span;      // vh units from the top of the track
+    }
+    computeBand();
+    var raf=0;
+    function update(){
+      raf=0;
+      var t=scrollY/innerHeight;
+      var q=(t-lo)/span;                            // raw progress through the anatomy beat
+      var o;
+      if(q<-.12||q>1.12) o=0;
+      else if(q<.10) o=(q+.12)/.22;                 // fade in across the explode seam
+      else if(q<=.86) o=1;
+      else o=1-(q-.86)/.26;                         // fade out before the push-in starts
+      o=Math.max(0,Math.min(1,o));
+      layer.style.opacity=o;
+      layer.classList.toggle('is-on',o>.55);
+      layer.setAttribute('aria-hidden',o>.55?'false':'true');
+      if(o>0){
+        lastQ=lingerEase(Math.max(0,Math.min(1,q)),HOLD_LINGER);
+        for(var i=0;i<PARTS.length;i++){
+          var pt=ptFor(i,lastQ);
+          dots[i].style.left=pt.x+'px'; dots[i].style.top=pt.y+'px';
+        }
+        if(activeIdx>=0) placeCard();
+      }
+      if(o<=.55&&activeIdx>=0) hide();
+    }
+    function onScroll(){ if(!raf) raf=requestAnimationFrame(update); }
+    addEventListener('scroll',onScroll,{passive:true});
+    addEventListener('resize',function(){computeBand();onScroll();},{passive:true});
+    update();
+  })();
+</script></body></html>
